@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindle 时钟</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: white;
+        color: black;
+        font-family: sans-serif;
+        text-align: center;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #time {
+        font-size: 100px;
+        font-weight: bold;
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+    }
+
+    #date {
+        font-size: 40px;
+    }
+</style>
+</head>
+
+<body>
+    <div id="time">--:--</div>
+    <div id="date">加载中...</div>
+
+<script>
+function updateClock() {
+    const now = new Date();
+    let h = String(now.getHours()).padStart(2, '0');
+    let m = String(now.getMinutes()).padStart(2, '0');
+
+    let year = now.getFullYear();
+    let month = String(now.getMonth() + 1).padStart(2, '0');
+    let day = String(now.getDate()).padStart(2, '0');
+
+    const weekDays = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+    let week = weekDays[now.getDay()];
+
+    document.getElementById("time").innerText = `${h}:${m}`;
+    document.getElementById("date").innerText = `${year}年${month}月${day}日 ${week}`;
+}
+
+// 每分钟更新一次
+setInterval(updateClock, 60000);
+updateClock();
+</script>
+</body>
+</html>
